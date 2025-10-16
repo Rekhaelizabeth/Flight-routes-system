@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Flight Routes System{% endblock %}
+
+{% block content %}
+    <section class="section">
+        <h2>Control Center</h2>
+        <p>Manage airports, create route branches, and analyze your network in real-time.</p>
+    </section>
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <section class="dashboard-grid section">
+        <div class="panel">
+            <h3>Add Airport</h3>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="create_airport">
+                {{ airport_form.non_field_errors }}
+
+                <div>
+                    <label for="{{ airport_form.code.id_for_label }}">Airport code</label>
+                    {{ airport_form.code }}
+                    {{ airport_form.code.errors }}
+                </div>
+                <div>
+                    <label for="{{ airport_form.name.id_for_label }}">Name (optional)</label>
+                    {{ airport_form.name }}
+                    {{ airport_form.name.errors }}
+                </div>
+                <button type="submit">Add airport</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h3>Add Airport Route</h3>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="create_route">
+                {{ route_form.non_field_errors }}
+                <div>
+                    <label for="{{ route_form.origin.id_for_label }}">Origin (parent)</label>
+                    {{ route_form.origin }}
+                    {{ route_form.origin.errors }}
+                </div>
+                <div>
+                    <label for="{{ route_form.destination.id_for_label }}">Destination (child)</label>
+                    {{ route_form.destination }}
+                    {{ route_form.destination.errors }}
+                </div>
+                <div>
+                    <label for="{{ route_form.position.id_for_label }}">Position</label>
+                    {{ route_form.position }}
+                    {{ route_form.position.errors }}
+                </div>
+                <div>
+                    <label for="{{ route_form.duration.id_for_label }}">Duration</label>
+                    {{ route_form.duration }}
+                    {{ route_form.duration.errors }}
+                </div>
+                <button type="submit">Add route</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h3>Find Nth Left/Right Node</h3>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="search_nth">
+                {{ nth_form.non_field_errors }}
+                <div>
+                    <label for="{{ nth_form.start_airport.id_for_label }}">Starting airport</label>
+                    {{ nth_form.start_airport }}
+                    {{ nth_form.start_airport.errors }}
+                </div>
+                <div>
+                    <label for="{{ nth_form.direction.id_for_label }}">Direction</label>
+                    {{ nth_form.direction }}
+                    {{ nth_form.direction.errors }}
+                </div>
+                <div>
+                    <label for="{{ nth_form.steps.id_for_label }}">Steps</label>
+                    {{ nth_form.steps }}
+                    <span class="hint">{{ nth_form.steps.help_text }}</span>
+                    {{ nth_form.steps.errors }}
+                </div>
+                <button type="submit">Search</button>
+            </form>
+
+            {% if nth_result %}
+                {% if nth_result.found %}
+                    <p>
+                        Traversing <strong>{{ nth_result.direction }}</strong> from
+                        <strong>{{ nth_result.start }}</strong> for {{ nth_result.path|length }} steps
+                        lands on <strong>{{ nth_result.target }}</strong>.
+                    </p>
+                    {% if nth_result.path %}
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Step</th>
+                                <th>Route</th>
+                                <th>Duration</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for route in nth_result.path %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ route.origin }} &rarr; {{ route.destination }}</td>
+                                    <td>{{ route.duration }}</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    {% endif %}
+                {% else %}
+                    <p>
+                        Could not reach the {{ nth_result.direction }} node at depth {{ nth_result.requested_steps }}.
+                        The traversal stopped after {{ nth_result.missing_after }} step(s).
+                    </p>
+                {% endif %}
+            {% endif %}
+        </div>
+
+        <div class="panel">
+            <h3>Shortest Route Between Two Airports</h3>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="search_shortest">
+                {{ shortest_form.non_field_errors }}
+                <div>
+                    <label for="{{ shortest_form.origin.id_for_label }}">Origin</label>
+                    {{ shortest_form.origin }}
+                    {{ shortest_form.origin.errors }}
+                </div>
+                <div>
+                    <label for="{{ shortest_form.destination.id_for_label }}">Destination</label>
+                    {{ shortest_form.destination }}
+                    {{ shortest_form.destination.errors }}
+                </div>
+                <button type="submit">Find shortest</button>
+            </form>
+
+            {% if shortest_result %}
+                {% if shortest_result.route %}
+                    <p>
+                        Shortest direct route: <strong>{{ shortest_result.route.origin }}</strong>
+                        &rarr; <strong>{{ shortest_result.route.destination }}</strong>
+                        ({{ shortest_result.route.duration }}).
+                    </p>
+                {% else %}
+                    <p>No direct routes exist between {{ shortest_result.origin }} and {{ shortest_result.destination }}.</p>
+                {% endif %}
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="dashboard-grid">
+            <div class="panel">
+                <h3>Longest Route</h3>
+                {% if longest_route %}
+                    <p>
+                        <strong>{{ longest_route.origin }}</strong> &rarr;
+                        <strong>{{ longest_route.destination }}</strong><br>
+                        Position: {{ longest_route.get_position_display }} - Duration: {{ longest_route.duration }}
+                    </p>
+                {% else %}
+                    <p>No routes recorded yet.</p>
+                {% endif %}
+            </div>
+            <div class="panel">
+                <h3>Network Stats</h3>
+                <p>Total airports: {{ airport_count }}</p>
+                <p>Total routes: {{ route_count }}</p>
+                <p>Balanced origins (left &amp; right): {{ balanced_routes_count }} ({{ balanced_routes_percentage }}%)</p>
+            </div>
+        </div>
+    </section>
+{% endblock %}

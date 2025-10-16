@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Flight Routes System{% endblock %}
+
+{% block hero %}
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Visualize &amp; control your airport route network.</h1>
+            <p>Build binary-route trees, explore Nth nodes instantly, and uncover the fastest or most demanding airport connections in seconds.</p>
+            <a class="cta-button" href="{% url 'routes:dashboard' %}">Launch dashboard</a>
+        </div>
+        <div class="hero-card">
+            <h3>Network Snapshot</h3>
+            <p><strong>{{ airport_count }}</strong> airports linked via <strong>{{ route_count }}</strong> routes.</p>
+            {% if longest_route %}
+                <p>Longest leg: {{ longest_route.origin }} &rarr; {{ longest_route.destination }} ({{ longest_route.duration }} duration).</p>
+            {% endif %}
+            {% if fastest_route %}
+                <p>Fastest connection: {{ fastest_route.origin }} &rarr; {{ fastest_route.destination }} ({{ fastest_route.duration }} duration).</p>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}
+
+{% block content %}
+    <section class="section">
+        <h2>Why Flight Routes System?</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Tree-aware model</h3>
+                <p>Each airport can have distinct left/right children, ensuring your network reflects real-world branching decision points.</p>
+            </div>
+            <div class="card">
+                <h3>Instant Analytics</h3>
+                <p>Use interactive search tools to surface Nth nodes, longest and shortest flights, and more from a single dashboard.</p>
+            </div>
+            <div class="card">
+                <h3>Human-friendly UI</h3>
+                <p>Input forms, tables, and polished visuals make it painless to manage complex route data without spreadsheets.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Operational Insights</h2>
+        <div class="metrics">
+            <div class="metric">
+                <strong>{{ airport_count }}</strong>
+                Airports registered
+            </div>
+            <div class="metric">
+                <strong>{{ route_count }}</strong>
+                Active routes
+            </div>
+            <div class="metric">
+                <strong>{{ balanced_routes_percentage }}%</strong>
+                Origins with both left &amp; right nodes
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Get Started</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>1. Add Airports</h3>
+                <p>Create new airport codes or import bulk data to seed your network.</p>
+            </div>
+            <div class="card">
+                <h3>2. Link Routes</h3>
+                <p>Assign left/right branches and durations to map the flight paths.</p>
+            </div>
+            <div class="card">
+                <h3>3. Analyze Trends</h3>
+                <p>Use the dashboard tools to expose bottlenecks, fast tracks, or gaps.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="text-align: center;">
+        <a class="cta-button" href="{% url 'routes:dashboard' %}">Open Dashboard</a>
+    </section>
+{% endblock %}

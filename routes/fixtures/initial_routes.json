@@ -1,0 +1,156 @@
+[
+  {
+    "model": "routes.airport",
+    "pk": 1,
+    "fields": {
+      "code": "APT_A",
+      "name": "Airport A",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "routes.airport",
+    "pk": 2,
+    "fields": {
+      "code": "APT_B",
+      "name": "Airport B",
+      "created_at": "2024-01-01T00:02:00Z",
+      "updated_at": "2024-01-01T00:02:00Z"
+    }
+  },
+  {
+    "model": "routes.airport",
+    "pk": 3,
+    "fields": {
+      "code": "APT_C",
+      "name": "Airport C",
+      "created_at": "2024-01-01T00:04:00Z",
+      "updated_at": "2024-01-01T00:04:00Z"
+    }
+  },
+  {
+    "model": "routes.airport",
+    "pk": 4,
+    "fields": {
+      "code": "APT_D",
+      "name": "Airport D",
+      "created_at": "2024-01-01T00:06:00Z",
+      "updated_at": "2024-01-01T00:06:00Z"
+    }
+  },
+  {
+    "model": "routes.airport",
+    "pk": 5,
+    "fields": {
+      "code": "APT_E",
+      "name": "Airport E",
+      "created_at": "2024-01-01T00:08:00Z",
+      "updated_at": "2024-01-01T00:08:00Z"
+    }
+  },
+  {
+    "model": "routes.airport",
+    "pk": 6,
+    "fields": {
+      "code": "APT_F",
+      "name": "Airport F",
+      "created_at": "2024-01-01T00:10:00Z",
+      "updated_at": "2024-01-01T00:10:00Z"
+    }
+  },
+  {
+    "model": "routes.airport",
+    "pk": 7,
+    "fields": {
+      "code": "APT_G",
+      "name": "Airport G",
+      "created_at": "2024-01-01T00:12:00Z",
+      "updated_at": "2024-01-01T00:12:00Z"
+    }
+  },
+  {
+    "model": "routes.route",
+    "pk": 1,
+    "fields": {
+      "origin": 1,
+      "destination": 2,
+      "position": "left",
+      "duration": 150,
+      "created_at": "2024-01-01T01:00:00Z",
+      "updated_at": "2024-01-01T01:00:00Z"
+    }
+  },
+  {
+    "model": "routes.route",
+    "pk": 2,
+    "fields": {
+      "origin": 1,
+      "destination": 3,
+      "position": "right",
+      "duration": 250,
+      "created_at": "2024-01-01T01:05:00Z",
+      "updated_at": "2024-01-01T01:05:00Z"
+    }
+  },
+  {
+    "model": "routes.route",
+    "pk": 3,
+    "fields": {
+      "origin": 2,
+      "destination": 4,
+      "position": "left",
+      "duration": 90,
+      "created_at": "2024-01-01T01:10:00Z",
+      "updated_at": "2024-01-01T01:10:00Z"
+    }
+  },
+  {
+    "model": "routes.route",
+    "pk": 4,
+    "fields": {
+      "origin": 2,
+      "destination": 5,
+      "position": "right",
+      "duration": 120,
+      "created_at": "2024-01-01T01:15:00Z",
+      "updated_at": "2024-01-01T01:15:00Z"
+    }
+  },
+  {
+    "model": "routes.route",
+    "pk": 5,
+    "fields": {
+      "origin": 3,
+      "destination": 6,
+      "position": "left",
+      "duration": 80,
+      "created_at": "2024-01-01T01:20:00Z",
+      "updated_at": "2024-01-01T01:20:00Z"
+    }
+  },
+  {
+    "model": "routes.route",
+    "pk": 6,
+    "fields": {
+      "origin": 3,
+      "destination": 7,
+      "position": "right",
+      "duration": 110,
+      "created_at": "2024-01-01T01:25:00Z",
+      "updated_at": "2024-01-01T01:25:00Z"
+    }
+  },
+  {
+    "model": "routes.route",
+    "pk": 7,
+    "fields": {
+      "origin": 4,
+      "destination": 5,
+      "position": "right",
+      "duration": 60,
+      "created_at": "2024-01-01T01:30:00Z",
+      "updated_at": "2024-01-01T01:30:00Z"
+    }
+  }
+]

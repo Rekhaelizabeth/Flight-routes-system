@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Flight Routes System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'routes/css/styles.css' %}">
+</head>
+<body>
+<header>
+    <div class="wrapper">
+        <div class="nav-bar">
+            <div class="nav-brand">
+                Flight Routes System
+            </div>
+            <nav class="nav-links">
+                <a href="{% url 'routes:landing' %}" class="{% if request.resolver_match.url_name == 'landing' %}active{% endif %}">Home</a>
+                <a href="{% url 'routes:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+        </div>
+        {% block hero %}{% endblock %}
+    </div>
+</header>
+
+<main>
+    <div class="wrapper">
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<footer>
+    <div class="wrapper">
+        <p>&copy; {% now "Y" %} Flight Routes System - Plan, analyze, and optimize airport connectivity.</p>
+    </div>
+</footer>
+</body>
+</html>
